@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <meta name="robots" content="noindex,nofollow" />
+
+  <title>Demo Filtros de Pago | Arévalo & Bolados</title>
+  <meta name="description" content="Página interna de demostración — dos opciones de filtro de pago para agendar consultas vía WhatsApp." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-900: #070B12;
+      --navy-800: #0B1220;
+      --navy-700: #16243D;
+      --gold-main: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #A87716;
+      --bg-light: #F8FAFC;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --wa-color: #25D366;
+      --wa-hover: #1EBE57;
+
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-serif: 'Playfair Display', serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(11, 18, 32, 0.1);
+      --shadow-lg: 0 25px 50px -12px rgba(11, 18, 32, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .site-footer, .site-info { display: none !important; }
+
+    .container {
+      width: min(1200px, 100% - 40px);
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      height: 90px;
+    }
+    .header__inner {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .brand-wrap {
+      position: absolute;
+      left: 0;
+      top: 15px;
+      background: #ffffff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border: 1px solid rgba(0,0,0,0.04);
+      z-index: 101;
+      transition: transform 0.3s ease;
+    }
+    .brand-wrap:hover { transform: translateY(-2px); }
+    .brand-logo { height: 85px; width: auto; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--navy-800);
+      line-height: 1.1;
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy-700);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover {
+      background: rgba(11, 18, 32, 0.04);
+      color: var(--gold-dark);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+    }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px; background: var(--navy-800); margin: 5px 0; border-radius: 2px;
+    }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+    }
+    .btn-wa-header {
+      background-color: var(--wa-color);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .btn-wa-header:hover {
+      background-color: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--gold-main);
+      color: var(--navy-900);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #E5C354;
+      transform: translateY(-2px);
+    }
+    .btn-wa {
+      background-color: var(--wa-color);
+      color: white;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+    .btn-wa:hover:not(:disabled) {
+      background-color: var(--wa-hover);
+      transform: translateY(-2px);
+    }
+    .btn-wa.is-active {
+      background-color: var(--wa-color);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+    .btn-wa.is-active:hover {
+      background-color: var(--wa-hover);
+      transform: translateY(-2px);
+    }
+    .btn:disabled,
+    .btn.is-disabled {
+      background: #CBD5E1;
+      color: #94A3B8;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+      pointer-events: none;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: rgba(0,0,0,0.12);
+    }
+    .btn-ghost:hover {
+      background: rgba(0,0,0,0.04);
+      color: var(--navy-800);
+    }
+
+    /* SECCIONES */
+    .section { padding: 90px 0; }
+    .section-light { background-color: #ffffff; }
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      color: var(--navy-900);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    .option-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-dark);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    /* INTRO DEMO */
+    .demo-intro {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      padding: 100px 0 70px;
+      text-align: center;
+      color: white;
+      border-bottom: 3px solid var(--gold-main);
+    }
+    .demo-intro h1 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+    .demo-intro h1 span { color: var(--gold-main); font-style: italic; }
+    .demo-intro p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.8);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .demo-intro .internal-tag {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.85;
+    }
+
+    /* OPCIÓN 1 — CHECKBOX */
+    .friction-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      border-radius: var(--radius-lg);
+      padding: 50px 45px;
+      color: white;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: var(--shadow-lg);
+    }
+    .friction-box h3 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .friction-box > p {
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .checkbox-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .checkbox-field:hover {
+      border-color: rgba(212, 175, 55, 0.35);
+      background: rgba(255,255,255,0.07);
+    }
+    .checkbox-field input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--gold-main);
+      cursor: pointer;
+    }
+    .checkbox-field label {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.9);
+      cursor: pointer;
+      user-select: none;
+    }
+    .friction-box .btn-wa {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 15px;
+    }
+
+    /* OPCIÓN 2 — FORMULARIO */
+    .form-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 50px 45px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: var(--shadow-lg);
+    }
+    .form-box h3 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+    }
+    .form-box > p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-800);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: var(--radius-sm);
+      background: var(--bg-light);
+      color: var(--text-main);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--gold-main);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+      background: white;
+    }
+    .form-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg-light);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .form-checkbox:hover { border-color: rgba(212, 175, 55, 0.4); }
+    .form-checkbox input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--gold-main);
+      cursor: pointer;
+    }
+    .form-checkbox label {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+    .form-error {
+      display: none;
+      font-size: 13px;
+      color: #DC2626;
+      margin-top: -12px;
+      margin-bottom: 16px;
+    }
+    .form-error.is-visible { display: block; }
+    .form-box .btn-wa {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 15px;
+    }
+
+    /* OPCIÓN 3 — MODAL TRIGGER */
+    .modal-demo-wrap {
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .modal-demo-wrap p {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .modal-demo-wrap .btn-primary {
+      padding: 16px 36px;
+      font-size: 16px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 18, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal {
+      background: white;
+      border-radius: var(--radius-lg);
+      width: min(480px, 100%);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+    }
+    .modal-overlay.is-open .modal {
+      transform: translateY(0) scale(1);
+    }
+    .modal__header {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      padding: 32px 32px 28px;
+      text-align: center;
+    }
+    .modal__icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: var(--gold-main);
+    }
+    .modal__icon svg { width: 26px; height: 26px; }
+    .modal__title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: white;
+    }
+    .modal__body {
+      padding: 28px 32px 32px;
+      text-align: center;
+    }
+    .modal__body p {
+      font-size: 15.5px;
+      color: var(--text-main);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .modal__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal__actions .btn-wa {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 15px;
+    }
+    .modal__actions .btn-ghost {
+      width: 100%;
+      padding: 13px 24px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--navy-900);
+      color: rgba(255,255,255,0.6);
+      padding: 50px 0 30px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      font-size: 14px;
+    }
+    .social-links { display: flex; gap: 12px; margin-top: 5px; }
+    .social-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); color: white;
+      transition: all 0.2s ease;
+    }
+    .social-links a:hover { background: var(--gold-main); color: var(--navy-900); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .brand-wrap { padding: 10px; top: 10px; }
+      .brand-logo { height: 60px; }
+      .brand-title { font-size: 18px; }
+    }
+    @media (max-width: 768px) {
+      .header { height: 70px; }
+      .brand-wrap { top: 8px; left: 10px; padding: 6px 10px; gap: 10px; }
+      .brand-logo { height: 45px; }
+      .brand-title { font-size: 16px; }
+      .brand-subtitle { font-size: 9px; }
+      .nav-toggle { display: block; margin-left: auto; }
+      .nav {
+        position: fixed; top: 70px; left: 0; width: 100%;
+        background: white; flex-direction: column; padding: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+        transition: clip-path 0.3s ease;
+      }
+      .nav.is-open { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+      .demo-intro { padding: 90px 0 60px; }
+      .demo-intro h1 { font-size: 30px; }
+      .section { padding: 60px 0; }
+      .section-title { font-size: 28px; }
+      .friction-box { padding: 32px 24px; }
+      .form-box { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand-wrap">
+        <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/logo-512.webp" alt="Arévalo & Bolados Logo" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-title">Arévalo & Bolados</span>
+          <span class="brand-subtitle">Estudio Jurídico</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav-menu">
+        <a href="#opcion-1" class="nav-link">Opción 1</a>
+        <a href="#opcion-2" class="nav-link">Opción 2</a>
+        <a href="#opcion-3" class="nav-link">Opción 3</a>
+        <a href="index.html" class="nav-link">Volver al sitio</a>
+        <a href="https://wa.me/56950353026" target="_blank" rel="noopener" class="btn btn-wa-header">
+          <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Contacto Inmediato
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="demo-intro" aria-labelledby="demo-title">
+    <div class="container">
+      <h1 id="demo-title">Demo — <span>Filtros de Pago</span></h1>
+      <p>Página interna para evaluar tres enfoques de UX antes de contactar por WhatsApp: filtro con checkbox, formulario de datos o modal de advertencia.</p>
+      <span class="internal-tag">Uso interno · No indexar</span>
+    </div>
+  </section>
+
+  <!-- OPCIÓN 1 -->
+  <section id="opcion-1" class="section section-light" aria-labelledby="opcion-1-title">
+    <div class="container">
+      <header class="section-header">
+        <span class="option-badge">Opción 1 · En producción</span>
+        <h2 id="opcion-1-title" class="section-title">Checkbox Obligatorio</h2>
+        <p class="section-subtitle">Implementada en la landing de Copiapó. El botón de WhatsApp se habilita solo tras aceptar las condiciones de la asesoría, sin indicar un valor fijo.</p>
+      </header>
+
+      <div class="friction-box">
+        <h3>Reservar Asesoría Legal</h3>
+        <p>Para agendar su evaluación jurídica, confirme que comprende nuestra política de atención profesional.</p>
+
+        <div class="checkbox-field">
+          <input type="checkbox" id="accept-terms-1" aria-describedby="terms-desc-1">
+          <label for="accept-terms-1" id="terms-desc-1">Entiendo que, por responsabilidad ética profesional, no se resuelven dudas por chat ni por llamada telefónica. La asesoría legal tiene un costo asociado, el cual dependerá de la materia: civil, familia, laboral, penal, comercial o cualquier otra.</label>
+        </div>
+
+        <a
+          id="btn-wa-opcion-1"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-wa is-disabled"
+          aria-disabled="true"
+          tabindex="-1"
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Reservar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPCIÓN 2 -->
+  <section id="opcion-2" class="section" style="background-color: var(--bg-light);" aria-labelledby="opcion-2-title">
+    <div class="container">
+      <header class="section-header">
+        <span class="option-badge">Opción 2</span>
+        <h2 id="opcion-2-title" class="section-title">Formulario + WhatsApp</h2>
+        <p class="section-subtitle">El visitante completa sus datos y el área de asesoría requerida. Al confirmar, se abre WhatsApp con el mensaje prellenado.</p>
+      </header>
+
+      <div class="form-box">
+        <h3>Reservar Asesoría Legal</h3>
+        <p>Complete sus datos para coordinar su atención. El costo de la asesoría dependerá de la materia indicada.</p>
+
+        <form id="wa-form" novalidate>
+          <div class="form-group">
+            <label for="form-nombre">Nombre completo</label>
+            <input type="text" id="form-nombre" name="nombre" placeholder="Ej: Juan Pérez" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="form-telefono">Teléfono de contacto</label>
+            <input type="tel" id="form-telefono" name="telefono" placeholder="Ej: +56 9 1234 5678" autocomplete="tel" required>
+          </div>
+          <div class="form-group">
+            <label for="form-area">Área en la que requiere asesoría</label>
+            <select id="form-area" name="area" required>
+              <option value="" disabled selected>Seleccione una materia</option>
+              <option value="Civil">Civil</option>
+              <option value="Penal">Penal</option>
+              <option value="Familia">Familia</option>
+              <option value="Laboral">Laboral</option>
+              <option value="Comercial">Comercial</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-checkbox">
+            <input type="checkbox" id="accept-terms-form" aria-describedby="terms-desc-form">
+            <label for="accept-terms-form" id="terms-desc-form">Entiendo que, por responsabilidad ética profesional, no se resuelven dudas por chat ni por llamada telefónica. La asesoría legal tiene un costo asociado, el cual dependerá de la materia seleccionada.</label>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert">Complete todos los campos y acepte las condiciones para continuar.</p>
+
+          <button type="submit" id="btn-wa-form" class="btn btn-wa is-disabled" disabled>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enviar solicitud por WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPCIÓN 3 -->
+  <section id="opcion-3" class="section section-light" aria-labelledby="opcion-3-title">
+    <div class="container">
+      <header class="section-header">
+        <span class="option-badge">Opción 3</span>
+        <h2 id="opcion-3-title" class="section-title">Modal de Advertencia</h2>
+        <p class="section-subtitle">El botón de contacto abre un aviso obligatorio antes de redirigir a WhatsApp.</p>
+      </header>
+
+      <div class="modal-demo-wrap">
+        <p>Simule el flujo que vería un visitante al intentar contactar al estudio desde la web principal.</p>
+        <button type="button" id="btn-open-modal" class="btn btn-primary">Contactar a un Abogado</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL OPCIÓN 3 -->
+  <div class="modal-overlay" id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal">
+      <div class="modal__header">
+        <div class="modal__icon" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 id="modal-title" class="modal__title">Política de Atención</h3>
+      </div>
+      <div class="modal__body">
+        <p>La asesoría legal tiene un costo asociado que dependerá de la materia de su caso. No entregamos estrategias legales sin evaluar previamente los antecedentes.</p>
+        <div class="modal__actions">
+          <a
+            id="btn-wa-modal"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-wa"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Aceptar y Reservar Asesoría
+          </a>
+          <button type="button" id="btn-close-modal" class="btn btn-ghost">Cancelar / Volver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p style="font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: white; margin-bottom: 8px;">Arévalo & Bolados</p>
+      <p>Estudio Jurídico y Asesorías Legales Limitada.</p>
+
+      <div class="social-links" style="justify-content: center; margin-top: 15px;">
+        <a href="https://www.instagram.com/ab_asesorias_legales_abogados/" target="_blank" aria-label="Instagram"><svg aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="https://www.facebook.com/share/1FXYryxfmD/" target="_blank" aria-label="Facebook"><svg aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/></svg></a>
+        <a href="https://google.com/maps/place/Arévalo+y+Bolados+Abogados+Copiapó+-+Copiapo/data=!4m7!3m6!1s0xa0a93bdb79a1a1ab:0xe388fbbdcceede77!8m2!3d-27.3661008!4d-70.3304619!16s%2Fg%2F11y562cxc4!19sChIJq6Gheds7qaARd97uzL37iOM?authuser=0&hl=es&rclk=1" target="_blank" aria-label="Google Maps"><svg aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></a>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; color: rgba(255,255,255,0.4);">
+        © <span id="year"></span> Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Config ── */
+    var WA_MSG_BASE = 'Hola, deseo reservar una asesoría legal.\n\n' +
+      'Entiendo que, por responsabilidad ética profesional, no se resuelven dudas por chat ni por llamada telefónica. ' +
+      'La asesoría legal tiene un costo asociado, el cual dependerá de la materia: civil, familia, laboral, penal, comercial o cualquier otra.\n\n' +
+      'Solicito coordinar mi atención.';
+    var WA_URL = 'https://wa.me/56950353026';
+    var WA_LINK = WA_URL + '?text=' + encodeURIComponent(WA_MSG_BASE);
+
+    /* ── Footer year ── */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ── Mobile nav ── */
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('nav-menu');
+
+    toggle.addEventListener('click', function () {
+      nav.classList.toggle('is-open');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+      });
+    });
+
+    document.getElementById('btn-wa-opcion-1').href = WA_LINK;
+    document.getElementById('btn-wa-modal').href = WA_LINK;
+
+    /* ── Opción 1: Checkbox de fricción ── */
+    var acceptCheckbox1 = document.getElementById('accept-terms-1');
+    var btnWaOpcion1 = document.getElementById('btn-wa-opcion-1');
+
+    function toggleWaButton(checkbox, button) {
+      if (checkbox.checked) {
+        button.classList.remove('is-disabled');
+        button.classList.add('is-active');
+        button.setAttribute('aria-disabled', 'false');
+        button.removeAttribute('tabindex');
+      } else {
+        button.classList.add('is-disabled');
+        button.classList.remove('is-active');
+        button.setAttribute('aria-disabled', 'true');
+        button.setAttribute('tabindex', '-1');
+      }
+    }
+
+    acceptCheckbox1.addEventListener('change', function () {
+      toggleWaButton(acceptCheckbox1, btnWaOpcion1);
+    });
+
+    btnWaOpcion1.addEventListener('click', function (e) {
+      if (!acceptCheckbox1.checked) e.preventDefault();
+    });
+
+    /* ── Opción 2: Formulario ── */
+    var waForm = document.getElementById('wa-form');
+    var formNombre = document.getElementById('form-nombre');
+    var formTelefono = document.getElementById('form-telefono');
+    var formArea = document.getElementById('form-area');
+    var acceptFormCheckbox = document.getElementById('accept-terms-form');
+    var btnWaForm = document.getElementById('btn-wa-form');
+    var formError = document.getElementById('form-error');
+
+    function isFormValid() {
+      return formNombre.value.trim() !== '' &&
+        formTelefono.value.trim() !== '' &&
+        formArea.value !== '' &&
+        acceptFormCheckbox.checked;
+    }
+
+    function updateFormButton() {
+      if (isFormValid()) {
+        btnWaForm.disabled = false;
+        btnWaForm.classList.remove('is-disabled');
+        btnWaForm.classList.add('is-active');
+        formError.classList.remove('is-visible');
+      } else {
+        btnWaForm.disabled = true;
+        btnWaForm.classList.add('is-disabled');
+        btnWaForm.classList.remove('is-active');
+      }
+    }
+
+    [formNombre, formTelefono, formArea, acceptFormCheckbox].forEach(function (el) {
+      el.addEventListener('input', updateFormButton);
+      el.addEventListener('change', updateFormButton);
+    });
+
+    waForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!isFormValid()) {
+        formError.classList.add('is-visible');
+        return;
+      }
+
+      var mensaje = 'Hola, deseo reservar una asesoría legal.\n\n' +
+        'Nombre: ' + formNombre.value.trim() + '\n' +
+        'Teléfono: ' + formTelefono.value.trim() + '\n' +
+        'Área: ' + formArea.value + '\n\n' +
+        'Entiendo que, por responsabilidad ética profesional, no se resuelven dudas por chat ni por llamada telefónica. ' +
+        'La asesoría legal tiene un costo asociado, el cual dependerá de la materia indicada.\n\n' +
+        'Solicito coordinar mi atención.';
+
+      window.open(WA_URL + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener');
+    });
+
+    /* ── Opción 3: Modal de intercepción ── */
+    var modal = document.getElementById('policy-modal');
+    var btnOpenModal = document.getElementById('btn-open-modal');
+    var btnCloseModal = document.getElementById('btn-close-modal');
+    var lastFocused;
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      btnCloseModal.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused) lastFocused.focus();
+    }
+
+    btnOpenModal.addEventListener('click', openModal);
+    btnCloseModal.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
