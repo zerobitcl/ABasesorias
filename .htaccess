@@ -3,12 +3,31 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# El dominio canónico es sin www. Instagram y enlaces viejos usan www.
+# Bloquear acceso publico a carpetas y archivos internos del repositorio
+RewriteRule ^(_publicar|scripts)(/|$) - [F,L]
+RewriteRule ^demo-filtros\.html$ - [F,L]
+
+# Redirigir HTTP y www al dominio canonico HTTPS sin www en un solo salto
+RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.abasesoriaslegales\.cl$ [NC]
 RewriteRule ^ https://abasesoriaslegales.cl%{REQUEST_URI} [R=301,L]
 
-# La portada concentra la búsqueda "abogados en Copiapó".
+# La portada concentra la busqueda "abogados en Copiapo"
 RewriteRule ^abogados-copiapo(\.html|/)?$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+
+# Evitar indexacion en rutas privadas del estudio
+SetEnvIf Request_URI "^/privado/" IS_PRIVATE
+Header set X-Robots-Tag "noindex, nofollow, noarchive" env=IS_PRIVATE
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml application/xml
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -19,4 +38,5 @@ ExpiresByType application/javascript "access plus 1 year"
 ExpiresByType image/webp "access plus 1 year"
 ExpiresByType image/png "access plus 1 year"
 ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
 </IfModule>

@@ -702,17 +702,22 @@ def render(p):
   <meta name="description" content="{e(p["desc"])}">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="{url}">
-  <link rel="icon" href="{LOGO}" type="image/webp">
+  <link rel="icon" href="{LOGO}" type="image/webp" sizes="512x512">
+  <link rel="apple-touch-icon" href="{LOGO}" sizes="512x512">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CL">
-  <meta property="og:site_name" content="Arévalo & Bolados">
+  <meta property="og:site_name" content="Arévalo &amp; Bolados">
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{e(p["title"])}">
   <meta property="og:description" content="{e(p["desc"])}">
   <meta property="og:image" content="{LOGO}">
+  <meta property="og:image:alt" content="Logotipo Arévalo &amp; Bolados – Estudio Jurídico en Copiapó">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{e(p["title"])}">
   <meta name="twitter:description" content="{e(p["desc"])}">
+  <meta name="twitter:image" content="{LOGO}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
@@ -735,6 +740,7 @@ def render(p):
       </nav>
     </div>
   </header>
+  <main>
   <section class="hero">
     <div class="container">
       <nav class="crumb" aria-label="Ruta">{' / '.join(crumb_html)}</nav>
@@ -780,7 +786,7 @@ def render(p):
           <div>
             <h3>Marcelo Arévalo Inarejo</h3>
             <p>Abogado y socio fundador. Dirige la estrategia y litiga en los tribunales de Copiapó y en la Corte de Apelaciones.</p>
-            <a href="https://www.linkedin.com/in/marcelo-ar%C3%A9valo-inarejo-2aa40a126/">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/marcelo-ar%C3%A9valo-inarejo-2aa40a126/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </article>
         <article class="author">
@@ -788,7 +794,7 @@ def render(p):
           <div>
             <h3>Constanza Bolados Thomas</h3>
             <p>Socia fundadora. Ordena plazos, escritos y la comunicación con el cliente durante toda la causa.</p>
-            <a href="https://www.linkedin.com/in/constanza-bolados-thomas-420290196/">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/constanza-bolados-thomas-420290196/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </article>
       </div>
@@ -799,7 +805,7 @@ def render(p):
       <h2>5.0 en Google, 106 reseñas</h2>
       <p class="lede">Calificación pública de la ficha de Google del estudio en Copiapó. No es un promedio armado en esta página.</p>
       <div class="quotes">{quotes}</div>
-      <p class="note"><a href="{MAPS}">Ver las 106 reseñas en Google</a></p>
+      <p class="note"><a href="{MAPS}" target="_blank" rel="noopener noreferrer">Ver las 106 reseñas en Google</a></p>
     </div>
   </section>
   <section class="section reserva" id="reserva">
@@ -826,10 +832,11 @@ def render(p):
         <strong>Arévalo &amp; Bolados</strong>
         <p>Calle Colipí N°570, oficina 518, Edificio Valle de Copiapó.</p>
         <p><a class="js-wa" href="#">+56 9 5035 3026</a> · <a href="mailto:contacto@abasesoriaslegales.cl">contacto@abasesoriaslegales.cl</a></p>
-        <p><a href="{MAPS}">Ver reseñas y ubicación en Google</a></p>
+        <p><a href="{MAPS}" target="_blank" rel="noopener noreferrer">Ver reseñas y ubicación en Google</a></p>
       </div>
     </div>
   </section>
+  </main>
   <footer class="footer">
     <div class="container">
       <nav aria-label="Pie">

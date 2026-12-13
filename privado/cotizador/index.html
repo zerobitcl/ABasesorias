@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="theme-color" content="#070B12" />
+  <title>Cotizador de Honorarios | Uso Interno — Arévalo &amp; Bolados</title>
+  <link rel="icon" href="/wp-content/uploads/2026/03/logo-512.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./cotizador.css?v=1" />
+</head>
+<body>
+  <!-- Pantalla discreta de acceso interno (PIN configurable) -->
+  <div id="pin-gate" class="pin-gate" aria-modal="true" role="dialog" aria-labelledby="pin-title">
+    <div class="pin-card">
+      <img src="/wp-content/uploads/2026/03/logo-512.webp" alt="Arévalo &amp; Bolados" class="pin-logo" width="64" height="64" />
+      <p class="pin-kicker">Acceso Interno · Estudio Jurídico</p>
+      <h1 id="pin-title" class="pin-title">Arévalo &amp; Bolados</h1>
+      <p class="pin-desc">Ingrese la clave interna para acceder al generador de propuestas de honorarios.</p>
+      <form id="pin-form" class="pin-form" autocomplete="off">
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="Clave interna" required aria-label="Clave interna" />
+        <button type="submit" class="btn btn-gold">Ingresar</button>
+      </form>
+      <p id="pin-error" class="pin-error" role="alert" hidden>Clave incorrecta. Intente nuevamente.</p>
+    </div>
+  </div>
+
+  <!-- Barra superior ejecutiva -->
+  <header class="topbar no-print">
+    <div class="topbar-brand">
+      <img src="/wp-content/uploads/2026/03/logo-512.webp" alt="Logo Arévalo &amp; Bolados" width="36" height="36" />
+      <div>
+        <span class="topbar-title">Arévalo &amp; Bolados</span>
+        <span class="topbar-badge">Uso Interno · Propuestas de Honorarios</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost" id="btn-new" title="Iniciar una nueva cotización">Nueva</button>
+      <button type="button" class="btn btn-ghost" id="btn-drafts" title="Ver cotizaciones guardadas">Borradores (<span id="draft-count">0</span>)</button>
+      <button type="button" class="btn btn-ghost" id="btn-settings" title="Configurar PIN y datos bancarios">Ajustes</button>
+      <button type="button" class="btn btn-outline-light" id="btn-copy-summary" title="Copiar resumen formal para WhatsApp o correo">Copiar resumen</button>
+      <button type="button" class="btn btn-gold" id="btn-print" title="Imprimir o guardar como PDF tamaño Carta">Exportar PDF</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Panel izquierdo: Editor -->
+    <aside class="editor no-print" aria-label="Editor de propuesta de honorarios">
+      <!-- 1. Documento -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>1. Identificación del Documento</h2>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>N° de Folio</span>
+            <input type="text" id="doc-folio" />
+          </label>
+          <label class="field">
+            <span>Fecha de emisión</span>
+            <input type="date" id="doc-date" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Vigencia (días corridos)</span>
+            <input type="number" id="doc-validity" min="1" max="180" value="15" />
+          </label>
+          <label class="field">
+            <span>Responsable del estudio</span>
+            <select id="doc-partner">
+              <option value="marcelo">Marcelo Arévalo Inarejo — Abogado, Socio Fundador</option>
+              <option value="constanza">Constanza Bolados Thomas — Socia Fundadora</option>
+              <option value="ambos">Dirección Conjunta — Arévalo &amp; Bolados</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. Cliente y Causa -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>2. Cliente y Antecedentes de la Causa</h2>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Nombre o Razón Social</span>
+            <input type="text" id="client-name" placeholder="Ej. Sr. Juan Pérez González" />
+          </label>
+          <label class="field">
+            <span>RUT (opcional)</span>
+            <input type="text" id="client-rut" placeholder="Ej. 12.345.678-9" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Correo o Teléfono</span>
+            <input type="text" id="client-contact" placeholder="correo@ejemplo.cl / +56 9 ..." />
+          </label>
+          <label class="field">
+            <span>Área de Práctica</span>
+            <select id="case-area">
+              <option value="Derecho Penal">Derecho Penal</option>
+              <option value="Derecho de Familia">Derecho de Familia</option>
+              <option value="Derecho Civil">Derecho Civil</option>
+              <option value="Derecho Laboral">Derecho Laboral</option>
+              <option value="Derecho Sucesorio">Derecho Sucesorio</option>
+              <option value="Consumidor y JPL">Consumidor y JPL</option>
+              <option value="Asesoría Estratégica">Asesoría Estratégica</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Tribunal / Jurisdicción</span>
+            <input type="text" id="case-court" placeholder="Ej. Juzgado de Garantía de Copiapó" />
+          </label>
+          <label class="field">
+            <span>RIT / RUC / Rol (opcional)</span>
+            <input type="text" id="case-rol" placeholder="Ej. RIT O-123-2026" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Objeto / Resumen del encargo profesional</span>
+          <textarea id="case-summary" rows="2" placeholder="Ej. Patrocinio, poder y defensa técnica integral en causa penal ante el Juzgado de Garantía de Copiapó."></textarea>
+        </label>
+      </section>
+
+      <!-- 3. Moneda UF / CLP -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>3. Moneda y Referencia UF / CLP</h2>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Moneda de la propuesta</span>
+            <select id="currency-mode">
+              <option value="UF_CLP">UF (con equivalente referencial CLP)</option>
+              <option value="CLP_UF">CLP (con equivalente referencial UF)</option>
+              <option value="UF_ONLY">Solo UF</option>
+              <option value="CLP_ONLY">Solo CLP (Pesos Chilenos)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Valor UF de referencia ($)</span>
+            <div class="input-action">
+              <input type="number" id="uf-value" min="1000" step="0.01" value="38500" />
+              <button type="button" class="btn btn-subtle" id="btn-fetch-uf" title="Consultar valor UF oficial en mindicador.cl">UF hoy</button>
+            </div>
+            <small id="uf-status" class="field-hint">Valor manual o sincronizable con Banco Central (mindicador.cl).</small>
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. Catálogo e Ítems -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>4. Detalle de Honorarios y Etapas</h2>
+        </div>
+        <div class="catalog-bar">
+          <select id="catalog-select" aria-label="Catálogo de servicios jurídicos"></select>
+          <button type="button" class="btn btn-navy" id="btn-add-catalog">+ Agregar</button>
+        </div>
+        <div id="items-list" class="items-list"></div>
+        <button type="button" class="btn btn-dashed" id="btn-add-custom">+ Agregar etapa o ítem personalizado</button>
+      </section>
+
+      <!-- 5. Tributación, Descuento y Hitos -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>5. Régimen Tributario y Plan de Pago</h2>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Tratamiento tributario</span>
+            <select id="tax-mode">
+              <option value="exempt">Exento de IVA (Honorarios Profesionales)</option>
+              <option value="iva">Afecto a IVA (19%)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Descuento comercial (%)</span>
+            <input type="number" id="discount-pct" min="0" max="100" step="0.5" value="0" />
+          </label>
+        </div>
+
+        <div class="subhead">
+          <span>Hitos o cuotas de pago</span>
+          <div class="preset-pills">
+            <button type="button" class="pill" data-preset="100">100%</button>
+            <button type="button" class="pill" data-preset="50-50">50 / 50</button>
+            <button type="button" class="pill" data-preset="40-30-30">40 / 30 / 30</button>
+            <button type="button" class="pill" data-preset="3-cuotas">3 cuotas</button>
+            <button type="button" class="pill" data-preset="6-cuotas">6 cuotas</button>
+          </div>
+        </div>
+        <div id="milestones-list" class="milestones-list"></div>
+        <div class="milestone-footer">
+          <button type="button" class="btn btn-subtle" id="btn-add-milestone">+ Hito</button>
+          <span id="milestone-sum" class="milestone-sum">Suma: 100%</span>
+        </div>
+      </section>
+
+      <!-- 6. Cláusulas y Notas -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>6. Alcance, Cláusulas y Transferencia</h2>
+        </div>
+        <div class="checks-stack">
+          <label class="check-row">
+            <input type="checkbox" id="cl-expenses" checked />
+            <span>Excluir gastos procesales (receptores judiciales, notaría, peritajes, tasas y traslados fuera de Copiapó).</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="cl-means" checked />
+            <span>Obligación de medios (diligencia técnica y estratégica; no garantiza resultado judicial específico).</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="cl-confidentiality" checked />
+            <span>Confidencialidad y secreto profesional respecto de todos los antecedentes entregados.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="cl-bank" checked />
+            <span>Incluir recuadro de datos para transferencia bancaria (editable en Ajustes).</span>
+          </label>
+        </div>
+        <label class="field" style="margin-top: 12px;">
+          <span>Observaciones particulares (opcional)</span>
+          <textarea id="doc-notes" rows="2" placeholder="Ej. Incluye comparecencia en audiencias presenciales en Copiapó y remotas vía Zoom en otras comunas de Atacama."></textarea>
+        </label>
+        <div class="editor-save-bar">
+          <button type="button" class="btn btn-navy" id="btn-save-draft">Guardar borrador</button>
+          <span id="save-feedback" class="save-feedback" aria-live="polite"></span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Panel derecho: Vista Previa Carta Oficial -->
+    <main class="preview-stage" aria-label="Vista previa del documento de propuesta">
+      <article id="quote-sheet" class="sheet">
+        <div class="sheet-accent"></div>
+
+        <header class="sheet-header">
+          <div class="sheet-brand">
+            <img src="/wp-content/uploads/2026/03/logo-512.webp" alt="Arévalo &amp; Bolados" class="sheet-logo" width="64" height="64" />
+            <div>
+              <h1 class="sheet-firm">Arévalo &amp; Bolados</h1>
+              <p class="sheet-sub">Estudio Jurídico · Asesorías Legales Limitada</p>
+              <p class="sheet-loc">Calle Colipí N°570, Oficina 518 · Edificio Valle de Copiapó</p>
+            </div>
+          </div>
+          <div class="sheet-meta">
+            <p class="sheet-doc-type">Propuesta de Honorarios</p>
+            <dl class="meta-grid">
+              <div><dt>Folio</dt><dd id="pv-folio">AB-2026-001</dd></div>
+              <div><dt>Fecha</dt><dd id="pv-date">—</dd></div>
+              <div><dt>Vigencia</dt><dd id="pv-validity">—</dd></div>
+            </dl>
+          </div>
+        </header>
+
+        <section class="sheet-client">
+          <div class="client-col">
+            <p class="sheet-label">Preparada para</p>
+            <p id="pv-client-name" class="client-name">Cliente por definir</p>
+            <p id="pv-client-rut" class="client-detail"></p>
+            <p id="pv-client-contact" class="client-detail"></p>
+          </div>
+          <div class="client-col">
+            <p class="sheet-label">Materia y Jurisdicción</p>
+            <p id="pv-case-area" class="client-name">Derecho Penal</p>
+            <p id="pv-case-court" class="client-detail"></p>
+            <p id="pv-case-rol" class="client-detail"></p>
+          </div>
+        </section>
+
+        <section id="pv-summary-wrap" class="sheet-summary">
+          <p class="sheet-label">Objeto del Encargo Profesional</p>
+          <p id="pv-case-summary"></p>
+        </section>
+
+        <section class="sheet-table-section">
+          <table class="quote-table">
+            <thead>
+              <tr>
+                <th class="col-desc">Etapa / Servicio Jurídico</th>
+                <th class="col-qty">Cant.</th>
+                <th class="col-unit">Valor Unit.</th>
+                <th class="col-sub">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="pv-items-body"></tbody>
+          </table>
+        </section>
+
+        <section class="sheet-totals-row">
+          <div class="totals-note">
+            <p id="pv-uf-note"></p>
+            <p id="pv-tax-note"></p>
+          </div>
+          <div class="totals-box">
+            <div class="tot-line">
+              <span>Subtotal Honorarios</span>
+              <strong id="pv-subtotal">—</strong>
+            </div>
+            <div class="tot-line" id="pv-discount-row" hidden>
+              <span id="pv-discount-label">Descuento</span>
+              <strong id="pv-discount-val">—</strong>
+            </div>
+            <div class="tot-line" id="pv-iva-row" hidden>
+              <span>IVA (19%)</span>
+              <strong id="pv-iva-val">—</strong>
+            </div>
+            <div class="tot-final">
+              <span>Total Honorarios</span>
+              <div class="tot-final-vals">
+                <strong id="pv-total-main">—</strong>
+                <span id="pv-total-alt" class="tot-alt"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sheet-block keep-together" id="pv-milestones-wrap">
+          <h2 class="sheet-h2">Estructura y Hitos de Pago</h2>
+          <table class="milestone-table">
+            <thead>
+              <tr>
+                <th>Hito / Condición</th>
+                <th class="num">%</th>
+                <th class="num">Monto</th>
+              </tr>
+            </thead>
+            <tbody id="pv-milestones-body"></tbody>
+          </table>
+        </section>
+
+        <section class="sheet-block keep-together" id="pv-clauses-wrap">
+          <h2 class="sheet-h2">Alcance y Condiciones Profesionales</h2>
+          <ul id="pv-clauses-list" class="clauses-list"></ul>
+          <p id="pv-notes" class="extra-notes" hidden></p>
+        </section>
+
+        <section class="sheet-bank keep-together" id="pv-bank-wrap" hidden>
+          <p class="sheet-label">Datos para Transferencia Bancaria</p>
+          <div id="pv-bank-content" class="bank-grid"></div>
+        </section>
+
+        <section class="sheet-signatures keep-together">
+          <div class="sig-col">
+            <div class="sig-line"></div>
+            <p id="pv-partner-name" class="sig-name">Marcelo Arévalo Inarejo</p>
+            <p id="pv-partner-role" class="sig-role">Abogado · Socio Fundador</p>
+            <p class="sig-firm">Arévalo &amp; Bolados Asesorías Legales Ltda.</p>
+          </div>
+          <div class="sig-col">
+            <div class="sig-line"></div>
+            <p class="sig-name">Aceptación del Cliente</p>
+            <p class="sig-role">Nombre, RUT y Firma</p>
+            <p class="sig-firm">Fecha de aprobación: ____ / ____ / 20____</p>
+          </div>
+        </section>
+
+        <footer class="sheet-footer">
+          <span>Arévalo &amp; Bolados · Calle Colipí N°570, Of. 518, Copiapó</span>
+          <span>+56 9 5035 3026 · contacto@abasesoriaslegales.cl · abasesoriaslegales.cl</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- Modal Borradores -->
+  <div id="modal-drafts" class="modal no-print" hidden role="dialog" aria-modal="true" aria-labelledby="drafts-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="drafts-title">Borradores Guardados</h2>
+        <button type="button" class="modal-close" data-close="modal-drafts" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="drafts-list" class="drafts-list"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-subtle" id="btn-export-json">Exportar respaldo JSON</button>
+        <label class="btn btn-subtle file-btn">
+          Importar JSON
+          <input type="file" id="input-import-json" accept="application/json" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ajustes -->
+  <div id="modal-settings" class="modal no-print" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settings-title">Configuración Interna del Estudio</h2>
+        <button type="button" class="modal-close" data-close="modal-settings" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-sub">Datos de Transferencia Bancaria</h3>
+        <div class="grid-2">
+          <label class="field"><span>Titular / Razón Social</span><input type="text" id="set-bank-holder" /></label>
+          <label class="field"><span>RUT Titular</span><input type="text" id="set-bank-rut" /></label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span>Banco</span><input type="text" id="set-bank-name" /></label>
+          <label class="field"><span>Tipo de Cuenta</span><input type="text" id="set-bank-type" /></label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span>N° de Cuenta</span><input type="text" id="set-bank-number" /></label>
+          <label class="field"><span>Correo de confirmación</span><input type="email" id="set-bank-email" /></label>
+        </div>
+
+        <h3 class="modal-sub" style="margin-top: 18px;">Acceso con Clave Interna (PIN)</h3>
+        <label class="check-row" style="margin-bottom: 10px;">
+          <input type="checkbox" id="set-pin-enabled" />
+          <span>Solicitar clave interna al abrir el cotizador en este navegador</span>
+        </label>
+        <label class="field">
+          <span>Clave interna (4 a 8 dígitos)</span>
+          <input type="text" id="set-pin-code" maxlength="8" inputmode="numeric" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-subtle" data-close="modal-settings">Cancelar</button>
+        <button type="button" class="btn btn-gold" id="btn-save-settings">Guardar configuración</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="./cotizador.js?v=1" defer></script>
+</body>
+</html>

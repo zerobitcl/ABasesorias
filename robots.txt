@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 
+Disallow: /_publicar/
+Disallow: /scripts/
+Disallow: /privado/
 Disallow: /demo-filtros.html
+Disallow: /abogados-copiapo.html
 
 Sitemap: https://abasesoriaslegales.cl/sitemap.xml
