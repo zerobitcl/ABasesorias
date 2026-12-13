@@ -11,8 +11,8 @@
   <meta name="author" content="Arévalo & Bolados" />
   <meta name="geo.region" content="CL-AT" />
   <meta name="geo.placename" content="Copiapó" />
-  <meta name="geo.position" content="-27.3667;-70.3333" />
-  <meta name="ICBM" content="-27.3667, -70.3333" />
+  <meta name="geo.position" content="-27.3661008;-70.3304619" />
+  <meta name="ICBM" content="-27.3661008, -70.3304619" />
   <link rel="canonical" href="https://abasesoriaslegales.cl/" />
 
   <link rel="icon" href="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/logo-512.webp" type="image/webp" sizes="512x512" />
@@ -43,6 +43,7 @@
   {
     "@context": "https://schema.org",
     "@type": "LegalService",
+    "@id": "https://abasesoriaslegales.cl/#legalservice",
     "name": "Arévalo & Bolados - Abogados en Copiapó",
     "alternateName": "Arévalo & Bolados Asesorías Legales",
     "description": "Estudio jurídico en Copiapó especializado en derecho civil, penal, laboral y de familia. Asesoría estratégica y defensa en la Región de Atacama.",
@@ -58,19 +59,28 @@
       "streetAddress": "Calle Colipí N°570, Oficina 518, Edificio Valle de Copiapó",
       "addressLocality": "Copiapó",
       "addressRegion": "Atacama",
-      "postalCode": "1530000",
+      "postalCode": "1530450",
       "addressCountry": "CL"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": -27.3667,
-      "longitude": -70.3333
+      "latitude": -27.3661008,
+      "longitude": -70.3304619
     },
     "areaServed": ["Copiapó", "Región de Atacama", "Caldera", "Vallenar", "Chañaral"],
+    "hasMap": "https://www.google.com/maps/place/Ar%C3%A9valo+y+Bolados+Abogados+Copiap%C3%B3+-+Copiapo/@-27.3661008,-70.3304619,17z",
+    "founder": {
+      "@type": "Person",
+      "name": "Marcelo Arévalo Inarejo",
+      "jobTitle": "Abogado",
+      "sameAs": "https://www.linkedin.com/in/marcelo-ar%C3%A9valo-inarejo-2aa40a126/"
+    },
     "sameAs": [
       "https://www.instagram.com/ab_asesorias_legales_abogados/",
       "https://www.facebook.com/share/1FXYryxfmD/",
-      "https://www.google.com/maps/place/Ar%C3%A9valo+y+Bolados+Abogados+Copiap%C3%B3+-+Copiapo/@-27.3661008,-70.3304619,17z"
+      "https://www.google.com/maps/place/Ar%C3%A9valo+y+Bolados+Abogados+Copiap%C3%B3+-+Copiapo/@-27.3661008,-70.3304619,17z",
+      "https://www.linkedin.com/in/marcelo-ar%C3%A9valo-inarejo-2aa40a126/",
+      "https://www.linkedin.com/in/constanza-bolados-thomas-420290196/"
     ]
   }
   </script>
@@ -699,6 +709,10 @@
       top: 0;
       font-size: 16px;
     }
+    .area-list a, .area-title a, .area-intro a { color: inherit; }
+    .area-intro a { color: var(--gold-light); text-underline-offset: 2px; }
+    .area-list a { color: var(--gold-light); text-underline-offset: 2px; }
+    .area-list a:hover, .area-title a:hover { color: var(--gold-main); }
 
     /* =============================
        RESERVA DE ATENCIÓN (Hero CTA)
@@ -719,7 +733,7 @@
       min-width: 0;
       max-width: 100%;
     }
-    .reserva-content h3 {
+    .reserva-content h2 {
       font-family: var(--font-serif);
       font-size: 24px;
       margin-bottom: 8px;
@@ -813,7 +827,7 @@
       flex-shrink: 0;
     }
     .r-step-icon svg { width: 18px; height: 18px; }
-    .r-step-text h4 { font-size: 13.5px; margin-bottom: 2px; color: white; }
+    .r-step-text h3 { font-size: 13.5px; margin-bottom: 2px; color: white; font-family: inherit; font-weight: 700; }
     .r-step-text p { font-size: 12.5px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.45; }
 
     /* =============================
@@ -980,8 +994,8 @@
 
   <header class="header">
     <div class="container header__inner">
-      <a href="#" class="brand-wrap">
-        <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/logo-512.webp" alt="Arévalo & Bolados Logo" class="brand-logo">
+      <a href="/" class="brand-wrap">
+        <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/logo-512.webp" alt="Logotipo de Arévalo y Bolados, abogados en Copiapó" class="brand-logo" width="512" height="512">
         <div class="brand-text">
           <span class="brand-title">Arévalo & Bolados</span>
           <span class="brand-subtitle">Estudio Jurídico</span>
@@ -996,6 +1010,8 @@
         <a href="#estudio" class="nav-link">El Estudio</a>
         <a href="#equipo" class="nav-link">Nuestro Equipo</a>
         <a href="#areas" class="nav-link">Áreas de Práctica</a>
+        <a href="/abogado-familia-copiapo/" class="nav-link">Familia</a>
+        <a href="/abogado-penalista-copiapo/" class="nav-link">Penal</a>
         <a href="#reserva" class="nav-link">Reserva de Atención</a>
         <a href="#" target="_blank" rel="noopener" class="btn btn-wa-header js-wa-prefill">
           <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;">
@@ -1019,7 +1035,7 @@
 
       <div id="reserva" class="reserva-box">
         <div class="reserva-content">
-          <h3>Reservar Asesoría Legal</h3>
+          <h2>Reservar Asesoría Legal</h2>
           <p class="reserva-lead">Sistema de reserva que garantiza tiempo, preparación y dedicación a su caso.</p>
           <p class="reserva-accent">Su caso merece atención dedicada desde el primer contacto.</p>
 
@@ -1040,7 +1056,7 @@
                     <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                   </div>
                   <div class="r-step-text">
-                    <h4>1. Contacto Inicial</h4>
+                    <h3>1. Contacto Inicial</h3>
                     <p>Escríbanos resumiendo su situación. Evaluaremos si corresponde a nuestras áreas de práctica.</p>
                   </div>
                 </div>
@@ -1049,7 +1065,7 @@
                     <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                   </div>
                   <div class="r-step-text">
-                    <h4>2. Pago de la Consulta</h4>
+                    <h3>2. Pago de la Consulta</h3>
                     <p>Una vez realizado el contacto inicial, se envían los datos para efectuar el pago correspondiente a la consulta.</p>
                   </div>
                 </div>
@@ -1058,7 +1074,7 @@
                     <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                   </div>
                   <div class="r-step-text">
-                    <h4>3. Agendamiento</h4>
+                    <h3>3. Agendamiento</h3>
                     <p>Confirmado el pago, se agenda día y hora de atención (modalidad presencial u online). Puede ser reprogramada en caso de imposibilidad.</p>
                   </div>
                 </div>
@@ -1108,7 +1124,7 @@
       <div class="team-grid">
         <article class="team-card">
           <div class="team-img-wrap">
-            <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/Ab-abogados-foto.webp" alt="Marcelo Arévalo Inarejo - Abogados en Copiapó" class="team-img" loading="lazy">
+            <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/Ab-abogados-foto.webp" alt="Marcelo Arévalo Inarejo, abogado en Copiapó" class="team-img" width="647" height="971" loading="lazy">
           </div>
           <div class="team-info">
             <h3 class="team-name">Marcelo Arévalo Inarejo</h3>
@@ -1138,7 +1154,7 @@
 
         <article class="team-card">
           <div class="team-img-wrap">
-            <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/ab-abogados-foto2.webp" alt="Constanza Bolados - Asesoría Legal y Abogados de Familia Copiapó" class="team-img" loading="lazy">
+            <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/ab-abogados-foto2.webp" alt="Constanza Bolados Thomas, gestión de causas en Copiapó" class="team-img" width="647" height="971" loading="lazy">
           </div>
           <div class="team-info">
             <h3 class="team-name">Constanza Bolados Thomas</h3>
@@ -1178,22 +1194,22 @@
       <div class="features-grid">
         <div class="feature-item">
           <div class="feature-num">1</div>
-          <h4 class="feature-title">Comunicación Clara y Permanente</h4>
+          <h3 class="feature-title">Comunicación Clara y Permanente</h3>
           <p class="feature-desc">La confianza se construye con información. Nuestros clientes conocen el estado de su causa, los pasos a seguir y las posibles estrategias desde el primer momento.</p>
         </div>
         <div class="feature-item">
           <div class="feature-num">2</div>
-          <h4 class="feature-title">Acompañamiento Real</h4>
+          <h3 class="feature-title">Acompañamiento Real</h3>
           <p class="feature-desc">Un asunto legal impacta directamente en la vida de las personas. Por ello, brindamos contención, disponibilidad y respaldo profesional en cada etapa del proceso.</p>
         </div>
         <div class="feature-item">
           <div class="feature-num">3</div>
-          <h4 class="feature-title">Estrategia y Organización</h4>
+          <h3 class="feature-title">Estrategia y Organización</h3>
           <p class="feature-desc">La combinación entre dirección jurídica sólida y gestión administrativa rigurosa nos permite trabajar con planificación, control de plazos y seguimiento permanente de cada caso.</p>
         </div>
         <div class="feature-item">
           <div class="feature-num">4</div>
-          <h4 class="feature-title">Atención Personalizada</h4>
+          <h3 class="feature-title">Atención Personalizada</h3>
           <p class="feature-desc">Cada situación es distinta. Diseñamos soluciones jurídicas ajustadas a la realidad específica de cada cliente.</p>
         </div>
       </div>
@@ -1203,9 +1219,9 @@
   <section class="section reviews-section">
     <div class="container">
       <div class="section-header" style="margin-bottom: 40px;">
-        <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/google-reviews.webp" alt="Reseñas en Google 5 Estrellas" class="google-badge" loading="lazy">
+        <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/google-reviews.webp" alt="Calificación 5.0 en Google, 106 reseñas" class="google-badge" width="229" height="129" loading="lazy">
         <h2 class="section-title">Lo que dicen nuestros clientes</h2>
-        <p class="section-subtitle">Agradecemos la confianza de quienes nos eligen. Estas son algunas de sus experiencias reales en Google.</p>
+        <p class="section-subtitle">5.0 estrellas en 106 reseñas publicadas en Google. Estas son algunas, con nombre y texto de la ficha.</p>
       </div>
     </div>
     
@@ -1485,8 +1501,8 @@
           <div class="area-icon">
             <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
           </div>
-          <h3 class="area-title">Derecho Penal</h3>
-          <p class="area-intro">Defensa y representación tanto de víctimas como de imputados en todas las etapas.</p>
+          <h3 class="area-title"><a href="/abogado-penalista-copiapo/">Derecho Penal</a></h3>
+          <p class="area-intro">Defensa y representación tanto de víctimas como de imputados en todas las etapas. <a href="/abogado-penalista-copiapo/">Ver la defensa penal en Copiapó</a>.</p>
           <details class="ab-details">
             <summary class="ab-summary">
               Ver materias específicas 
@@ -1494,10 +1510,11 @@
             </summary>
             <div class="ab-details-content">
               <ul class="area-list">
-                <li>Conducción en estado de ebriedad</li>
-                <li>Delitos de connotación sexual</li>
-                <li>Usurpación, estafa y apropiación indebida</li>
-                <li>Receptación y tráfico de drogas</li>
+                <li><a href="/manejo-ebriedad-copiapo/">Conducción en estado de ebriedad</a></li>
+                <li><a href="/delitos-sexuales-copiapo/">Delitos de connotación sexual</a></li>
+                <li><a href="/estafas-copiapo/">Estafa y apropiación indebida</a></li>
+                <li><a href="/trafico-drogas-copiapo/">Tráfico de drogas</a></li>
+                <li><a href="/vif-penal-copiapo/">VIF penal y maltrato habitual</a></li>
                 <li>Malversación de caudales públicos</li>
                 <li>Cuasidelito de homicidio y homicidio</li>
                 <li>Ley de Control de Armas</li>
@@ -1515,8 +1532,8 @@
           <div class="area-icon">
             <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
           </div>
-          <h3 class="area-title">Derecho de Familia</h3>
-          <p class="area-intro">Asesoría en procesos familiares, siempre con enfoque estratégico y contención.</p>
+          <h3 class="area-title"><a href="/abogado-familia-copiapo/">Derecho de Familia</a></h3>
+          <p class="area-intro">Asesoría en procesos familiares, siempre con enfoque estratégico y contención. <a href="/abogado-familia-copiapo/">Ver las materias de familia en Copiapó</a>.</p>
           <details class="ab-details">
             <summary class="ab-summary">
               Ver materias específicas 
@@ -1524,12 +1541,15 @@
             </summary>
             <div class="ab-details-content">
               <ul class="area-list">
-                <li>Divorcios</li>
-                <li>Compensación económica</li>
-                <li>Alimentos (fijación, aumento, rebaja y cese)</li>
-                <li>Medidas de protección</li>
-                <li>Relación directa y regular (visitas)</li>
-                <li>Cuidado personal</li>
+                <li><a href="/divorcio-copiapo/">Divorcios y compensación económica</a></li>
+                <li><a href="/pension-alimentos-copiapo/">Alimentos: demanda, aumento y rebaja</a></li>
+                <li><a href="/cobro-pension-alimentos-copiapo/">Cobro de pensión de alimentos</a></li>
+                <li><a href="/cese-alimentos-copiapo/">Cese de alimentos</a></li>
+                <li><a href="/cuidado-personal-copiapo/">Cuidado personal</a></li>
+                <li><a href="/visitas-copiapo/">Relación directa y regular (visitas)</a></li>
+                <li><a href="/medidas-de-proteccion-copiapo/">Medidas de protección</a></li>
+                <li><a href="/salida-del-pais-copiapo/">Salida del país</a></li>
+                <li><a href="/causas-vif-copiapo/">Causas VIF</a></li>
               </ul>
             </div>
           </details>
@@ -1692,7 +1712,7 @@
 
         <div class="contact-media-panel">
           <div class="building-photo-wrap">
-            <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/edificio-ab-abogados.webp" alt="Edificio Valle de Copiapó" class="building-photo" loading="lazy">
+            <img src="https://abasesoriaslegales.cl/wp-content/uploads/2026/03/edificio-ab-abogados.webp" alt="Edificio Valle de Copiapó, oficina del estudio en calle Colipí 570" class="building-photo" width="960" height="624" loading="lazy">
             <div class="building-badge">Oficinas Centrales</div>
           </div>
           <div class="map-wrap">

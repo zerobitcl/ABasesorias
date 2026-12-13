@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /demo-filtros.html
+
+Sitemap: https://abasesoriaslegales.cl/sitemap.xml
